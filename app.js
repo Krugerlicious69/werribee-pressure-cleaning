@@ -1,0 +1,168 @@
+// Shared data (mirrors the site's services)
+const SERVICES = [
+ {id:"driveway",name:"Driveway & Concrete Cleaning",icon:"car",bands:[["Single driveway","Fits 1 car","$149 – $199"],["Double driveway","Fits 2 cars","$199 – $279"],["Large or long","3+ cars or extra paths","$279 – $399"]]},
+ {id:"sealing",name:"Driveway Sealing",icon:"roller",bands:[["Single driveway","Fits 1 car","$249 – $299"],["Double driveway","Fits 2 cars","$299 – $379"],["Large or long","3+ cars or extra paths","$379 – $499"]]},
+ {id:"house",name:"House Washing",icon:"house",bands:[["Single-storey home","1 storey","$249 – $299"],["Two-storey home","2 storeys","$299 – $379"],["Large home","Large or complex","$379 – $499"]]},
+ {id:"roof",name:"Roof Cleaning",icon:"roof",bands:[["Single-storey roof","1 storey","$449 – $499"],["Two-storey roof","2 storeys","$499 – $649"],["Large roof","Large or complex","$649 – $799"]]},
+ {id:"deck",name:"Deck & Timber Cleaning",icon:"fence",bands:[["Small deck","Compact","$179 – $229"],["Medium deck","Standard","$229 – $309"],["Large deck","Large or multi-level","$309 – $429"]]},
+ {id:"patio",name:"Patio & Path Cleaning",icon:"waves",bands:[["Small patio","Compact","$159 – $209"],["Medium patio","Standard","$209 – $289"],["Large patio","Large or multi-level","$289 – $409"]]},
+ {id:"commercial",name:"Commercial Properties",icon:"store",bands:null},
+ {id:"gutter",name:"Gutter Cleaning",icon:"rain",bands:[["Single-storey gutters","1 storey","$129 – $179"],["Two-storey gutters","2 storeys","$179 – $259"],["Large home","Large or complex","$259 – $379"]]},
+ {id:"solar",name:"Solar Panel Cleaning",icon:"solar",bands:[["Small system","Compact","$149 – $199"],["Medium system","Standard","$199 – $279"],["Large system","Large or multi-level","$279 – $399"]]}
+];
+const WINDOWS = ["Morning (7am–11am)","Midday (11am–2pm)","Afternoon (2pm–6pm)"];
+const WEEKDAYS = ["Su","Mo","Tu","We","Th","Fr","Sa"];
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+// Mobile menu
+const menuBtn = document.getElementById("menuToggle");
+const mobileNav = document.getElementById("mobileNav");
+if (menuBtn && mobileNav) {
+  menuBtn.addEventListener("click", () => {
+    const open = mobileNav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(open));
+  });
+}
+
+// FAQ accordion
+document.querySelectorAll(".faqTrigger").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const item = btn.closest(".faqItem");
+    const answer = item.querySelector(".faqAnswer");
+    const open = !answer.hidden;
+    document.querySelectorAll(".faqItem").forEach((other) => {
+      other.querySelector(".faqAnswer").hidden = true;
+      other.querySelector(".faqTrigger").setAttribute("aria-expanded", "false");
+      const chev = other.querySelector(".faqTrigger svg");
+      if (chev && chev.parentNode) chev.outerHTML = chev.outerHTML; // keep icon
+    });
+    answer.hidden = open;
+    btn.setAttribute("aria-expanded", String(!open));
+  });
+});
+
+// Instant estimate widget
+const estChips = document.getElementById("estChips");
+if (estChips) {
+  const bandsBox = document.getElementById("estBands");
+  const commercialNote = document.getElementById("estCommercial");
+  const result = document.getElementById("estResult");
+  const bookBtn = document.getElementById("estBook");
+  let service = null, size = null;
+
+  const render = () => {
+    const chosen = SERVICES.find((s) => s.id === service);
+    bandsBox.innerHTML = "";
+    if (chosen && chosen.bands) {
+      commercialNote.hidden = true;
+      chosen.bands.forEach(([name, detail, range], i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "band" + (size === i ? " active" : "");
+        b.innerHTML = `<span class="bandName">${name}</span><span class="bandDetail">${detail}</span><span class="bandPrice">${range}</span>`;
+        b.addEventListener("click", () => { size = i; render(); result.textContent = range; });
+        bandsBox.appendChild(b);
+      });
+      result.textContent = size === null ? "Pick a size" : chosen.bands[size][2];
+    } else if (chosen) {
+      commercialNote.hidden = false;
+      result.textContent = "Custom quote";
+    }
+    bookBtn.href = "book.html?service=" + service;
+  };
+
+  estChips.querySelectorAll(".estChip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      service = chip.dataset.service;
+      size = null;
+      estChips.querySelectorAll(".estChip").forEach((c) => c.classList.toggle("active", c === chip));
+      render();
+    });
+  });
+}
+
+// Book page
+const bookChips = document.getElementById("bookChips");
+if (bookChips) {
+  const serviceInput = document.getElementById("serviceInput");
+  const dateInput = document.getElementById("dateInput");
+  const windowInput = document.getElementById("windowInput");
+  const windowChips = document.getElementById("windowChips");
+  const windowHint = document.getElementById("windowHint");
+  const calGrid = document.getElementById("calGrid");
+  const monthLabel = document.getElementById("monthLabel");
+  const params = new URLSearchParams(location.search);
+  let service = params.get("service") && SERVICES.some((s) => s.id === params.get("service")) ? params.get("service") : "";
+  let date = null, win = null;
+  const now = new Date();
+  let month = new Date(now.getFullYear(), now.getMonth(), 1);
+  const todayIso = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+
+  const syncChips = () => {
+    bookChips.querySelectorAll(".bookChip").forEach((c) => c.classList.toggle("active", c.dataset.service === service));
+    serviceInput.value = service;
+  };
+  bookChips.querySelectorAll(".bookChip").forEach((c) => c.addEventListener("click", () => { service = c.dataset.service; syncChips(); }));
+
+  const renderWindows = () => {
+    windowChips.innerHTML = "";
+    if (!date) { windowHint.hidden = false; windowInput.value = ""; win = null; return; }
+    windowHint.hidden = true;
+    WINDOWS.forEach((w, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (win === i ? " active" : "");
+      b.textContent = w;
+      b.addEventListener("click", () => { win = i; windowInput.value = w; renderWindows(); });
+      windowChips.appendChild(b);
+    });
+  };
+
+  const renderCal = () => {
+    monthLabel.textContent = `${MONTHS[month.getMonth()]} ${month.getFullYear()}`;
+    calGrid.innerHTML = "";
+    WEEKDAYS.forEach((w) => {
+      const s = document.createElement("span");
+      s.className = "weekday"; s.textContent = w; calGrid.appendChild(s);
+    });
+    const year = month.getFullYear(), m = month.getMonth();
+    const days = new Date(year, m + 1, 0).getDate();
+    for (let i = 0; i < new Date(year, m, 1).getDay(); i++) calGrid.appendChild(document.createElement("span"));
+    for (let d = 1; d <= days; d++) {
+      const iso = `${year}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "day" + (date === iso ? " active" : "");
+      b.textContent = d; b.disabled = iso < todayIso;
+      b.addEventListener("click", () => { date = iso; dateInput.value = iso; win = null; windowInput.value = ""; renderCal(); renderWindows(); });
+      calGrid.appendChild(b);
+    }
+  };
+  document.getElementById("prevMonth").addEventListener("click", () => {
+    const floor = new Date(now.getFullYear(), now.getMonth(), 1);
+    const next = new Date(month.getFullYear(), month.getMonth() - 1, 1);
+    if (next >= floor) { month = next; renderCal(); }
+  });
+  document.getElementById("nextMonth").addEventListener("click", () => {
+    month = new Date(month.getFullYear(), month.getMonth() + 1, 1); renderCal();
+  });
+
+  syncChips(); renderCal(); renderWindows();
+
+  const form = document.getElementById("bookingForm");
+  const errorBox = document.getElementById("bookError");
+  form.addEventListener("submit", (e) => {
+    errorBox.hidden = true;
+    if (!service) { e.preventDefault(); errorBox.textContent = "Pick the service you need."; errorBox.hidden = false; window.scrollTo({top: 0, behavior: "smooth"}); return; }
+    const btn = document.getElementById("bookSubmit");
+    btn.disabled = true; btn.textContent = "Sending...";
+  });
+
+  if (params.get("sent") === "1") {
+    document.getElementById("bookForm").hidden = true;
+    const done = document.getElementById("bookDone");
+    done.hidden = false;
+    const name = (params.get("name") || "").split(" ")[0];
+    if (name) document.getElementById("doneText").textContent = `Thanks ${name}! We'll call or text you shortly to confirm details and lock in your booking.`;
+    window.scrollTo({top: 0});
+  }
+}
