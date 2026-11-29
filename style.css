@@ -224,3 +224,5 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .areaPill{padding:7px 14px;border:1px solid var(--border);border-radius:999px;font-size:13px;font-weight:600;color:#c8d5e2;background:rgba(255,255,255,.02);white-space:nowrap}
 .areaMore{font-size:13px;font-weight:600;color:#8fd0ff;white-space:nowrap}
 @media(max-width:720px){.areaStrip .container{gap:10px}.areaPill{padding:6px 11px;font-size:12px}.areaMore{font-size:12px}}
+
+.bookPriceHint{margin-top:14px;font-size:14px;font-weight:600;color:#8fd0ff}
