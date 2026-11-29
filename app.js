@@ -98,9 +98,34 @@ if (bookChips) {
   let month = new Date(now.getFullYear(), now.getMonth(), 1);
   const todayIso = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
 
+  const priceBox = document.getElementById("bookPrice");
+  const fromPrice = (id) => {
+    const s = SERVICES.find((x) => x.id === id);
+    if (!s || !s.bands) return null;
+    const m = s.bands[0][2].match(/\$(\d[\d,]*)/);
+    return m ? parseInt(m[1].replace(/,/g, ""), 10) : null;
+  };
+  const renderPrice = () => {
+    if (!priceBox) return;
+    if (!services.length) { priceBox.hidden = true; priceBox.textContent = ""; return; }
+    const picks = services.map((id) => ({ id, from: fromPrice(id) }));
+    const parts = picks.map((p) => {
+      const name = (SERVICES.find((s) => s.id === p.id) || {}).name || p.id;
+      return p.from == null ? name + ": quoted on inspection" : name + ": from $" + p.from;
+    });
+    let line = parts.join(" \u00b7 ");
+    if (picks.every((p) => p.from != null)) {
+      let total = picks.reduce((t, p) => t + (p.from || 0), 0);
+      if (services.includes("roof") && services.includes("gutter")) { total -= 30; line += " \u2014 combined from $" + total + " ($30 off gutter with your roof clean)"; }
+      else { line += " \u2014 combined from $" + total; }
+    }
+    priceBox.textContent = line + ". Final price confirmed before we start.";
+    priceBox.hidden = false;
+  };
   const syncChips = () => {
     bookChips.querySelectorAll(".bookChip").forEach((c) => c.classList.toggle("active", services.includes(c.dataset.service)));
     serviceInput.value = services.map((id) => (SERVICES.find((s) => s.id === id) || {}).name || id).join(" + ");
+    renderPrice();
   };
   bookChips.querySelectorAll(".bookChip").forEach((c) => c.addEventListener("click", () => {
     const i = services.indexOf(c.dataset.service);
