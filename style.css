@@ -212,11 +212,11 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .doneActions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .brandChip{display:inline-flex;align-items:center;background:#fff;border-radius:12px;padding:6px 14px}
 .brandLogo{height:46px;width:auto;display:block}
-.brandLogo{height:56px;width:auto;display:block}
+.brandLogo{height:64px;width:auto;display:block}
 .brand img.brandLogo{display:block}
 .aboutLogoCard{display:flex;justify-content:center;padding:8px 0 0;max-width:520px;margin:0 auto 22px}
 .aboutLogoCard img{width:100%;height:auto}
 .aboutLogoCard img{display:block;width:100%;height:auto}
 
 
-@media(max-width:720px){.brandLogo{height:40px}}
+@media(max-width:720px){.brandLogo{height:46px}}
