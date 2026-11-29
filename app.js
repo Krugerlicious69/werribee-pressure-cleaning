@@ -48,37 +48,64 @@ if (estChips) {
   const commercialNote = document.getElementById("estCommercial");
   const result = document.getElementById("estResult");
   const bookBtn = document.getElementById("estBook");
-  let service = null, size = null;
+  let services = [];
+  let sizes = {};
+  const parseRange = (s) => { const m = s.match(/\$(\d[\d,]*)\s*[\u2013-]\s*\$(\d[\d,]*)/); return m ? [parseInt(m[1].replace(/,/g, ""), 10), parseInt(m[2].replace(/,/g, ""), 10)] : null; };
 
   const render = () => {
-    const chosen = SERVICES.find((s) => s.id === service);
+    estChips.querySelectorAll(".estChip").forEach((c) => c.classList.toggle("active", services.includes(c.dataset.service)));
+    Object.keys(sizes).forEach((k) => { if (!services.includes(k)) delete sizes[k]; });
+    const hasCommercial = services.some((id) => { const s = SERVICES.find((x) => x.id === id); return s && !s.bands; });
+    if (commercialNote) commercialNote.hidden = !hasCommercial;
     bandsBox.innerHTML = "";
-    if (chosen && chosen.bands) {
-      commercialNote.hidden = true;
-      chosen.bands.forEach(([name, detail, range], i) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "band" + (size === i ? " active" : "");
-        b.innerHTML = `<span class="bandName">${name}</span><span class="bandDetail">${detail}</span><span class="bandPrice">${range}</span>`;
-        b.addEventListener("click", () => { size = i; render(); result.textContent = range; });
-        bandsBox.appendChild(b);
-      });
-      result.textContent = size === null ? "Pick a size" : chosen.bands[size][2];
-    } else if (chosen) {
-      commercialNote.hidden = false;
+    if (!services.length) { result.textContent = "Pick a service"; bookBtn.href = "book.html"; return; }
+    let mins = 0, maxs = 0, anyNum = false;
+    services.forEach((id) => {
+      const s = SERVICES.find((x) => x.id === id); if (!s) return;
+      const row = document.createElement("div"); row.className = "bandRow";
+      const lab = document.createElement("span"); lab.className = "bandRowLabel"; lab.textContent = s.name; row.appendChild(lab);
+      if (s.bands) {
+        if (!(id in sizes)) sizes[id] = 0;
+        const grid = document.createElement("div"); grid.className = "bandGrid";
+        s.bands.forEach(([name, detail, range], i) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "band" + (sizes[id] === i ? " active" : "");
+          b.innerHTML = '<span class="bandName">' + name + '</span><span class="bandDetail">' + detail + '</span><span class="bandPrice">' + range + '</span>';
+          b.addEventListener("click", () => { sizes[id] = i; render(); });
+          grid.appendChild(b);
+        });
+        row.appendChild(grid);
+        const band = s.bands[sizes[id]];
+        const r = parseRange(band[2]);
+        if (r) { anyNum = true; mins += r[0]; maxs += r[1]; }
+      } else {
+        const note = document.createElement("span"); note.className = "bandRowNote"; note.textContent = "Quoted on inspection \u2014 we price this one when we see the job.";
+        row.appendChild(note);
+      }
+      bandsBox.appendChild(row);
+    });
+    if (anyNum) {
+      let tMin = mins, tMax = maxs, deal = "";
+      if (services.includes("roof") && services.includes("gutter")) {
+        const g = SERVICES.find((x) => x.id === "gutter");
+        if (g.bands && parseRange(g.bands[sizes.gutter || 0][2])) { tMin -= 30; tMax -= 30; deal = " ($30 off gutter with your roof clean)"; }
+      }
+      result.textContent = "Combined: $" + tMin + " \u2013 $" + tMax + deal;
+    } else {
       result.textContent = "Custom quote";
     }
-    bookBtn.href = "book.html?service=" + service;
+    bookBtn.href = "book.html?service=" + services.join(",");
   };
 
   estChips.querySelectorAll(".estChip").forEach((chip) => {
     chip.addEventListener("click", () => {
-      service = chip.dataset.service;
-      size = null;
-      estChips.querySelectorAll(".estChip").forEach((c) => c.classList.toggle("active", c === chip));
+      const i = services.indexOf(chip.dataset.service);
+      if (i === -1) services.push(chip.dataset.service); else services.splice(i, 1);
       render();
     });
   });
+  render();
 }
 
 // Book page
@@ -92,7 +119,7 @@ if (bookChips) {
   const calGrid = document.getElementById("calGrid");
   const monthLabel = document.getElementById("monthLabel");
   const params = new URLSearchParams(location.search);
-  let services = params.get("service") && SERVICES.some((s) => s.id === params.get("service")) ? [params.get("service")] : [];
+  let services = params.get("service") ? params.get("service").split(",").filter((id) => SERVICES.some((s) => s.id === id)) : [];
   let date = null, win = null;
   const now = new Date();
   let month = new Date(now.getFullYear(), now.getMonth(), 1);
