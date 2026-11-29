@@ -3,7 +3,7 @@ const SERVICES = [
  {id:"driveway",name:"Driveway & Concrete Cleaning",icon:"car",bands:[["Single driveway","Fits 1 car","$149 – $199"],["Double driveway","Fits 2 cars","$199 – $279"],["Large or long","3+ cars or extra paths","$279 – $399"]]},
  {id:"sealing",name:"Driveway Sealing",icon:"roller",bands:[["Single driveway","Fits 1 car","$249 – $299"],["Double driveway","Fits 2 cars","$299 – $379"],["Large or long","3+ cars or extra paths","$379 – $499"]]},
  {id:"house",name:"House Washing",icon:"house",bands:[["Single-storey home","1 storey","$249 – $299"],["Two-storey home","2 storeys","$299 – $379"],["Large home","Large or complex","$379 – $499"]]},
- {id:"roof",name:"Roof Cleaning",icon:"roof",bands:[["Single-storey roof","1 storey","$449 – $499"],["Two-storey roof","2 storeys","$499 – $649"],["Large roof","Large or complex","$649 – $799"]]},
+ {id:"roof",name:"Roof Cleaning",icon:"roof",bands:[["Standard roof clean","Single storey","$499 – $649"],["Double-storey roof clean","2 storeys","$649 – $849"],["Large roof","Large or complex","Custom quote"]]},
  {id:"deck",name:"Deck & Timber Cleaning",icon:"fence",bands:[["Small deck","Compact","$179 – $229"],["Medium deck","Standard","$229 – $309"],["Large deck","Large or multi-level","$309 – $429"]]},
  {id:"patio",name:"Patio & Path Cleaning",icon:"waves",bands:[["Small patio","Compact","$159 – $209"],["Medium patio","Standard","$209 – $289"],["Large patio","Large or multi-level","$289 – $409"]]},
  {id:"commercial",name:"Commercial Properties",icon:"store",bands:null},
