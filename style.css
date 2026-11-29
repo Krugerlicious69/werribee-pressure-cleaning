@@ -214,4 +214,4 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .brandLogo{height:46px;width:auto;display:block}
 .aboutLogoCard{display:flex;justify-content:center;background:#fff;border-radius:16px;padding:20px 28px;max-width:520px;margin:0 auto 22px}
 .aboutLogoCard img{display:block;width:100%;height:auto}
-@media(max-width:720px){.brandChip{padding:5px 10px;border-radius:9px}.brandLogo{height:34px}}
+
