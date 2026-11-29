@@ -92,17 +92,21 @@ if (bookChips) {
   const calGrid = document.getElementById("calGrid");
   const monthLabel = document.getElementById("monthLabel");
   const params = new URLSearchParams(location.search);
-  let service = params.get("service") && SERVICES.some((s) => s.id === params.get("service")) ? params.get("service") : "";
+  let services = params.get("service") && SERVICES.some((s) => s.id === params.get("service")) ? [params.get("service")] : [];
   let date = null, win = null;
   const now = new Date();
   let month = new Date(now.getFullYear(), now.getMonth(), 1);
   const todayIso = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
 
   const syncChips = () => {
-    bookChips.querySelectorAll(".bookChip").forEach((c) => c.classList.toggle("active", c.dataset.service === service));
-    serviceInput.value = service;
+    bookChips.querySelectorAll(".bookChip").forEach((c) => c.classList.toggle("active", services.includes(c.dataset.service)));
+    serviceInput.value = services.map((id) => (SERVICES.find((s) => s.id === id) || {}).name || id).join(" + ");
   };
-  bookChips.querySelectorAll(".bookChip").forEach((c) => c.addEventListener("click", () => { service = c.dataset.service; syncChips(); }));
+  bookChips.querySelectorAll(".bookChip").forEach((c) => c.addEventListener("click", () => {
+    const i = services.indexOf(c.dataset.service);
+    if (i === -1) services.push(c.dataset.service); else services.splice(i, 1);
+    syncChips();
+  }));
 
   const renderWindows = () => {
     windowChips.innerHTML = "";
@@ -152,7 +156,7 @@ if (bookChips) {
   const errorBox = document.getElementById("bookError");
   form.addEventListener("submit", (e) => {
     errorBox.hidden = true;
-    if (!service) { e.preventDefault(); errorBox.textContent = "Pick the service you need."; errorBox.hidden = false; window.scrollTo({top: 0, behavior: "smooth"}); return; }
+    if (!services.length) { e.preventDefault(); errorBox.textContent = "Pick at least one service."; errorBox.hidden = false; window.scrollTo({top: 0, behavior: "smooth"}); return; }
     const btn = document.getElementById("bookSubmit");
     btn.disabled = true; btn.textContent = "Sending...";
   });
