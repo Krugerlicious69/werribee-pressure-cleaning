@@ -105,26 +105,67 @@ if (bookChips) {
     const m = s.bands[0][2].match(/\$(\d[\d,]*)/);
     return m ? parseInt(m[1].replace(/,/g, ""), 10) : null;
   };
+  const bandsBox = document.getElementById("bookBands");
+  const sizeInput = document.getElementById("sizeInput");
+  let sizes = {};
+  const parseRange = (s) => { const m = s.match(/\$(\d[\d,]*)\s*[\u2013-]\s*\$(\d[\d,]*)/); return m ? [parseInt(m[1].replace(/,/g, ""), 10), parseInt(m[2].replace(/,/g, ""), 10)] : null; };
+  const bandOf = (id) => { const s = SERVICES.find((x) => x.id === id); return s && s.bands ? s.bands[sizes[id] || 0] : null; };
+  const renderBands = () => {
+    if (!bandsBox) return;
+    bandsBox.innerHTML = "";
+    services.forEach((id) => {
+      const s = SERVICES.find((x) => x.id === id); if (!s) return;
+      const row = document.createElement("div"); row.className = "bandRow";
+      const lab = document.createElement("span"); lab.className = "bandRowLabel"; lab.textContent = s.name; row.appendChild(lab);
+      if (s.bands) {
+        if (!(id in sizes)) sizes[id] = 0;
+        const grid = document.createElement("div"); grid.className = "bandGrid";
+        s.bands.forEach(([name, detail, range], i) => {
+          const b = document.createElement("button"); b.type = "button";
+          b.className = "band" + (sizes[id] === i ? " active" : "");
+          b.innerHTML = '<span class="bandName">' + name + '</span><span class="bandDetail">' + detail + '</span><span class="bandPrice">' + range + '</span>';
+          b.addEventListener("click", () => { sizes[id] = i; syncChips(); });
+          grid.appendChild(b);
+        });
+        row.appendChild(grid);
+      } else {
+        const note = document.createElement("span"); note.className = "bandRowNote"; note.textContent = "Quoted on inspection \u2014 we price this one when we see the job.";
+        row.appendChild(note);
+      }
+      bandsBox.appendChild(row);
+    });
+  };
   const renderPrice = () => {
     if (!priceBox) return;
     if (!services.length) { priceBox.hidden = true; priceBox.textContent = ""; return; }
-    const picks = services.map((id) => ({ id, from: fromPrice(id) }));
-    const parts = picks.map((p) => {
-      const name = (SERVICES.find((s) => s.id === p.id) || {}).name || p.id;
-      return p.from == null ? name + ": quoted on inspection" : name + ": from $" + p.from;
+    let mins = 0, maxs = 0, anyNum = false;
+    const parts = [];
+    services.forEach((id) => {
+      const s = SERVICES.find((x) => x.id === id); if (!s) return;
+      const band = bandOf(id);
+      if (!band) { parts.push(s.name + ": quoted on inspection"); return; }
+      const r = parseRange(band[2]);
+      if (r) { anyNum = true; mins += r[0]; maxs += r[1]; parts.push(s.name + " (" + band[0] + "): " + band[2]); }
+      else { parts.push(s.name + " (" + band[0] + "): custom quote"); }
     });
     let line = parts.join(" \u00b7 ");
-    if (picks.every((p) => p.from != null)) {
-      let total = picks.reduce((t, p) => t + (p.from || 0), 0);
-      if (services.includes("roof") && services.includes("gutter")) { total -= 30; line += " \u2014 combined from $" + total + " ($30 off gutter with your roof clean)"; }
-      else { line += " \u2014 combined from $" + total; }
+    if (anyNum) {
+      let tMin = mins, tMax = maxs, deal = "";
+      if (services.includes("roof") && services.includes("gutter")) {
+        const g = SERVICES.find((x) => x.id === "gutter");
+        if (g.bands && parseRange(g.bands[sizes.gutter || 0][2])) { tMin -= 30; tMax -= 30; deal = " ($30 off gutter with your roof clean)"; }
+      }
+      line += " \u2014 combined $" + tMin + " \u2013 $" + tMax + deal;
     }
     priceBox.textContent = line + ". Final price confirmed before we start.";
     priceBox.hidden = false;
   };
   const syncChips = () => {
     bookChips.querySelectorAll(".bookChip").forEach((c) => c.classList.toggle("active", services.includes(c.dataset.service)));
+    Object.keys(sizes).forEach((k) => { if (!services.includes(k)) delete sizes[k]; });
     serviceInput.value = services.map((id) => (SERVICES.find((s) => s.id === id) || {}).name || id).join(" + ");
+    if (sizeInput) sizeInput.value = services.map((id) => { const s = SERVICES.find((x) => x.id === id); const b = bandOf(id); return s ? (b ? s.name + ": " + b[0] : s.name + ": custom") : ""; }).filter(Boolean).join("; ");
+    renderBands();
     renderPrice();
   };
   bookChips.querySelectorAll(".bookChip").forEach((c) => c.addEventListener("click", () => {
