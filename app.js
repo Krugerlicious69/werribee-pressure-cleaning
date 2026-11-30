@@ -252,6 +252,21 @@ if (bookChips) {
     if (!services.length) { e.preventDefault(); errorBox.textContent = "Pick at least one service."; errorBox.hidden = false; window.scrollTo({top: 0, behavior: "smooth"}); return; }
     const btn = document.getElementById("bookSubmit");
     btn.disabled = true; btn.textContent = "Sending...";
+    e.preventDefault();
+    const data = new FormData(form);
+    const firstName = ((data.get("name") || "") + "").split(" ")[0];
+    const showDone = () => {
+      document.getElementById("bookForm").hidden = true;
+      if (firstName) document.getElementById("doneText").textContent = "Thanks " + firstName + "! We'll call or text you shortly to confirm details and lock in your booking.";
+      document.getElementById("bookDone").hidden = false;
+      window.scrollTo({top: 0, behavior: "smooth"});
+      btn.disabled = false; btn.textContent = "Request appointment";
+    };
+    fetch(form.action, { method: "POST", body: data, mode: "no-cors" }).then(showDone).catch(() => {
+      errorBox.textContent = "Something went wrong sending your request. Please try again, or call 0435 162 218.";
+      errorBox.hidden = false;
+      btn.disabled = false; btn.textContent = "Request appointment";
+    });
   });
 
   if (params.get("sent") === "1") {
