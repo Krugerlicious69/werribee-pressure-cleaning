@@ -262,7 +262,27 @@ if (bookChips) {
       window.scrollTo({top: 0, behavior: "smooth"});
       btn.disabled = false; btn.textContent = "Request appointment";
     };
-    fetch(form.action, { method: "POST", body: data, mode: "no-cors" }).then(showDone).catch(() => {
+    // Send the booking to the booking system (database + admin page + emails).
+    const payload = { json: {
+      name: ((data.get("name") || "") + "").trim(),
+      phone: ((data.get("phone") || "") + "").trim(),
+      email: ((data.get("email") || "") + "").trim().toLowerCase(),
+      service: ((data.get("service") || "") + "").trim(),
+      preferredDate: [data.get("preferred_date"), data.get("arrival_window")].map((v) => ((v || "") + "").trim()).filter(Boolean).join(" ") || undefined,
+      address: ((data.get("address") || "") + "").trim(),
+      notes: [data.get("size_details"), data.get("notes")].map((v) => ((v || "") + "").trim()).filter(Boolean).join(" | ") || undefined
+    }};
+    // Honeypot filled in: pretend it worked without sending anything.
+    if (((data.get("company") || "") + "").trim()) { showDone(); return; }
+    fetch("https://werribee-pressure-cleaning.floot.app/_api/bookings", {
+      method: "POST",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify(payload)
+    }).then((r) => r.json()).then((d) => {
+      const out = d && d.json ? d.json : d;
+      if (!out.ok) throw new Error(out.error || "send failed");
+      showDone();
+    }).catch(() => {
       errorBox.textContent = "Something went wrong sending your request. Please try again, or call 0435 162 218.";
       errorBox.hidden = false;
       btn.disabled = false; btn.textContent = "Request appointment";
