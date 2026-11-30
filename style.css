@@ -239,3 +239,22 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .footerSocial a{color:var(--muted);display:inline-flex;transition:color .15s}
 .footerSocial a:hover{color:var(--accent)}
 .footerSocial svg{width:20px;height:20px}
+
+/* Before & after gallery */
+.galleryHero{padding:64px 0 28px;border-bottom:1px solid var(--border);background:var(--card)}
+.galleryTitle{font-size:clamp(34px,5vw,48px);font-weight:800;letter-spacing:-.02em;margin:8px 0 10px}
+.galleryWrap{padding:40px 20px 56px}
+.galleryGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.baCard{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.baPair{display:grid;grid-template-columns:1fr 1fr}
+.baShot{position:relative;margin:0}
+.baShot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.baShot figcaption{position:absolute;top:10px;left:10px;background:rgba(14,22,33,.85);border:1px solid var(--border);color:var(--fg);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+.baAfter figcaption{background:var(--primary);color:var(--primary-fg);border-color:transparent}
+.baMeta{padding:15px 18px 17px;border-top:1px solid var(--border)}
+.baMeta h3{font-size:17px;margin:0 0 4px}
+.baMeta p{color:var(--muted);font-size:13.5px;margin:0}
+.galleryEmpty{display:none;text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--border);border-radius:var(--radius);padding:48px 24px}
+.galleryCta{padding:8px 20px 72px;text-align:center}
+.galleryCta h2{font-size:clamp(24px,3vw,32px);margin:0 0 6px}
+.galleryCtaBtns{margin-top:18px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
