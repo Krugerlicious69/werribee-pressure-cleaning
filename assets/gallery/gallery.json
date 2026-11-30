@@ -1,4 +1,17 @@
 {
   "updated": "2026-11-30",
-  "jobs": []
+  "jobs": [
+    {
+      "title": "Driveway clean & seal",
+      "before": "assets/gallery/driveway-seal-before.jpg",
+      "after": "assets/gallery/driveway-seal-after.jpg",
+      "meta": ""
+    },
+    {
+      "title": "Driveway pressure clean",
+      "before": "assets/gallery/driveway-clean-before.jpg",
+      "after": "assets/gallery/driveway-clean-after.jpg",
+      "meta": ""
+    }
+  ]
 }
