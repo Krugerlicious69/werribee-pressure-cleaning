@@ -110,11 +110,17 @@ if(!jobs.length){empty.style.display='block';return}
 empty.style.display='none';
 jobs.forEach(function(j){
 var el=document.createElement('article');el.className='baCard';
-el.innerHTML='<div class="baPair">'
-+'<figure class="baShot"><img loading="lazy" src="'+esc(j.before)+'" alt="Before: '+esc(j.title)+'"><figcaption>Before</figcaption></figure>'
-+'<figure class="baShot baAfter"><img loading="lazy" src="'+esc(j.after)+'" alt="After: '+esc(j.title)+'"><figcaption>After</figcaption></figure>'
+var before='" alt="Before: '+esc(j.title)+'">', after='" alt="After: '+esc(j.title)+'">';
+el.innerHTML='<div class="baSlider" style="--x:50%">'
++'<img class="baImg" loading="lazy" src="'+esc(j.after)+after
++'<div class="baTop"><img class="baImg" loading="lazy" src="'+esc(j.before)+before+'</div>'
++'<span class="baTag baTagBefore">Before</span><span class="baTag baTagAfter">After</span>'
++'<div class="baHandle"><span class="baKnob">&#8249;&#8250;</span></div>'
++'<input class="baRange" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">'
 +'</div><div class="baMeta"><h3>'+esc(j.title)+'</h3><p>'+esc(j.meta||'')+'</p></div>';
 grid.appendChild(el);
+var s=el.querySelector('.baSlider'),r=el.querySelector('.baRange');
+r.addEventListener('input',function(){s.style.setProperty('--x',r.value+'%')});
 });
 }).catch(function(){empty.style.display='block'});
 })();

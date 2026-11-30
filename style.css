@@ -258,3 +258,17 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .galleryCta{padding:8px 20px 72px;text-align:center}
 .galleryCta h2{font-size:clamp(24px,3vw,32px);margin:0 0 6px}
 .galleryCtaBtns{margin-top:18px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* Comparison slider */
+.baSlider{position:relative;overflow:hidden}
+.baSlider .baImg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.baTop{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.baTop .baImg{height:100%}
+.baTag{position:absolute;top:10px;z-index:2;background:rgba(14,22,33,.85);border:1px solid var(--border);color:var(--fg);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;pointer-events:none}
+.baTagBefore{left:10px}
+.baTagAfter{right:10px}
+.baHandle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;transform:translateX(-1px);z-index:2;pointer-events:none;box-shadow:0 0 8px rgba(0,0,0,.6)}
+.baKnob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:rgba(14,22,33,.92);border:2px solid #fff;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;letter-spacing:2px;pointer-events:none}
+.baRange{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;padding:0;border:0;cursor:ew-resize;z-index:3;-webkit-appearance:none;appearance:none;background:none}
+.baRange::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:44px}
+.baRange::-moz-range-thumb{width:28px;height:44px;border:none}
