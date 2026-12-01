@@ -298,3 +298,15 @@ if (bookChips) {
     window.scrollTo({top: 0});
   }
 }
+
+// Water-drop logo: always load the homepage; on the homepage already, refresh it
+document.querySelectorAll('a.brand').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    var path = window.location.pathname;
+    var onHome = path === '/' || path.endsWith('/') || /\/index\.html?$/.test(path);
+    if (!onHome) return; // let the link navigate to index.html normally
+    e.preventDefault();
+    if (window.location.hash) history.replaceState(null, '', path + window.location.search);
+    window.location.reload();
+  });
+});
