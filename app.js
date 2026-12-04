@@ -1,3 +1,19 @@
+// Highlight the current page in the desktop and mobile menus
+(function () {
+  var here = location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll(".mainNav a, .mobileNav a").forEach(function (a) {
+    var raw = a.getAttribute("href") || "";
+    if (!raw || raw.indexOf("tel:") === 0) return;
+    var parts = raw.split("#");
+    var target = parts[0] || "index.html";
+    var hash = parts.length > 1 ? parts[1] : null;
+    if (target === here && (!hash || hash === location.hash.slice(1))) {
+      a.classList.add("navActive");
+      a.setAttribute("aria-current", "page");
+    }
+  });
+})();
+
 // Shared data (mirrors the site's services)
 const SERVICES = [
  {id:"driveway",name:"Driveway & Concrete Cleaning",icon:"car",bands:[["Single driveway","Fits 1 car","$149 – $199"],["Double driveway","Fits 2 cars","$199 – $279"],["Large or long","3+ cars or extra paths","$279 – $399"]]},
