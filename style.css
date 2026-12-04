@@ -290,3 +290,13 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .pageIntro a{color:var(--primary);font-weight:600;text-decoration:none}
 .pageIntro a:hover{text-decoration:underline}
 .servicesMore{margin-top:28px;text-align:center}
+
+/* Roof package tiers */
+.roofTiers{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.roofTiers li{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:14px;border-bottom:1px dashed var(--border);padding-bottom:5px}
+.roofTiers li:last-child{border-bottom:none;padding-bottom:0}
+.roofTiers .tierPrice{color:var(--fg);font-weight:600;white-space:nowrap}
+.roofNote{margin-top:8px;font-size:13px}
+
+/* Estimate promise line */
+.estimatePromise{color:var(--fg);font-size:14.5px;font-weight:600;margin:0 0 16px}
