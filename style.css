@@ -300,3 +300,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 
 /* Estimate promise line */
 .estimatePromise{color:var(--fg);font-size:14.5px;font-weight:600;margin:0 0 16px}
+
+/* Hidden admin shortcut: nearly invisible dot after the footer Terms link */
+.adminLink{opacity:.04;color:var(--fg);text-decoration:none;font-size:14px}
+.adminLink:hover{opacity:.6}
