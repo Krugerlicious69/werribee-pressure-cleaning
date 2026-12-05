@@ -290,6 +290,12 @@ if (bookChips) {
     }};
     // Honeypot filled in: pretend it worked without sending anything.
     if (((data.get("company") || "") + "").trim()) { showDone(); return; }
+    // Mirror the enquiry into the jobs tracker app (best effort, never blocks the booking).
+    fetch("https://werribee-jobs.floot.app/_api/leads", {
+      method: "POST",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
     fetch("https://werribee-pressure-cleaning.floot.app/_api/bookings", {
       method: "POST",
       headers: { "Content-Type": "text/plain" },
