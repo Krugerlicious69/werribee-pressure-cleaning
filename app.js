@@ -245,7 +245,9 @@ if (bookChips) {
       const iso = `${year}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
       const b = document.createElement("button");
       b.type = "button"; b.className = "day" + (date === iso ? " active" : "");
-      b.textContent = d; b.disabled = iso < todayIso;
+      const wd = new Date(`${iso}T00:00:00Z`).getUTCDay();
+      // Jake works Friday to Sunday: block Monday (1) to Thursday (4).
+      b.textContent = d; b.disabled = iso < todayIso || (wd >= 1 && wd <= 4);
       b.addEventListener("click", () => { date = iso; dateInput.value = iso; win = null; windowInput.value = ""; renderCal(); renderWindows(); });
       calGrid.appendChild(b);
     }
