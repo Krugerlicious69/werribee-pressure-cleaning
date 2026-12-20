@@ -339,7 +339,7 @@ document.querySelectorAll('a.brand').forEach(function (a) {
 // Scroll reveal (Apple-style)
 (function () {
   var els = Array.prototype.slice.call(document.querySelectorAll(
-    ".sectionHead,.serviceCard,.priceCard,.estimateCard,.stepItem,.whyItem,.figure,.ctaCard,.galleryPreviewHead,.pageWrap > *,.bookCard,.factsGrid,.contactCards,.galleryGrid .baCard"
+    ".sectionHead,.serviceCard,.estimateCard,.stepItem,.whyItem,.figure,.ctaCard,.galleryPreviewHead,.pageWrap > *,.bookCard,.factsGrid,.contactCards,.galleryGrid .baCard"
   ));
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce || !("IntersectionObserver" in window)) {
