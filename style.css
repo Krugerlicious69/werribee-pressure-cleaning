@@ -355,6 +355,10 @@ h1,h2,h3,.brandName,.resultValue{font-family:-apple-system,BlinkMacSystemFont,"S
 #services,#estimate,#process,#results,#pricing{scroll-margin-top:84px}
 
 
+/* Hero side padding fix: .heroInner shorthand was zeroing the container's 20px gutters */
+.heroInner{padding:110px 20px 120px}
+.btnGhost{background:rgba(255,255,255,.08)}
+
 /* Mobile polish */
 @media(max-width:640px){
   .headerInner{height:58px}
