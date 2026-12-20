@@ -308,3 +308,95 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 /* Current page highlight in the nav */
 .mainNav a.navActive{color:var(--accent)}
 .mobileNav a.navActive{color:var(--accent)}
+
+
+/* ===== Apple-style refresh (Dec 2026): glass, motion, mobile ===== */
+:root{
+  --bg:#0b1017; --card:rgba(255,255,255,.055); --card2:rgba(255,255,255,.04);
+  --border:rgba(255,255,255,.12); --radius:16px;
+  --glass-bg:rgba(255,255,255,.05); --glass-border:rgba(255,255,255,.13); --glass-blur:20px;
+  --ease-out:cubic-bezier(.22,.61,.36,1); --ease-spring:cubic-bezier(.34,1.3,.64,1);
+}
+body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+h1,h2,h3,.brandName,.resultValue{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.022em}
+
+/* Glass header + mobile nav */
+.siteHeader{background:rgba(10,14,20,.55);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid rgba(255,255,255,.08)}
+.mobileNav{background:rgba(10,14,20,.88);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid rgba(255,255,255,.08);animation:navIn .3s var(--ease-out)}
+@keyframes navIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+
+/* Pill buttons with spring feel */
+.btn{border-radius:999px;transition:transform .3s var(--ease-spring),filter .2s,box-shadow .25s,border-color .2s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn:active{transform:scale(.96)}
+.btnPrimary{box-shadow:0 8px 24px rgba(79,168,232,.3)}
+
+/* Glass cards */
+.serviceCard,.estimateCard,.faqItem,.factCard,.contactCard,.panel,.bookCard,.baCard,.figure{
+  background:var(--glass-bg);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));
+  border:1px solid var(--glass-border);box-shadow:0 8px 32px rgba(0,0,0,.35);
+  transition:transform .4s var(--ease-spring),border-color .25s,box-shadow .25s}
+.serviceCard:hover,.priceCard:hover{transform:translateY(-6px);border-color:rgba(79,168,232,.5);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.chip:not(.active),.band:not(.active),.day:not(.active){background:var(--glass-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.factCard,.contactCard:hover{transform:none}
+.chip,.band,.day{transition:all .25s var(--ease-out)}
+
+/* Scroll-reveal */
+[data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+[data-reveal].revealed{opacity:1;transform:none}
+
+/* Hero entrance */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero .eyebrow,.hero .heroTitle,.hero .heroText,.hero .heroActions{animation:fadeUp .8s var(--ease-out) both}
+.hero .heroTitle{animation-delay:.08s}
+.hero .heroText{animation-delay:.16s}
+.hero .heroActions{animation-delay:.24s}
+
+#services,#estimate,#process,#results,#pricing{scroll-margin-top:84px}
+
+/* Pricing section */
+.pricingGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:8px}
+.priceCard{position:relative;background:var(--glass-bg);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));border:1px solid var(--glass-border);border-radius:20px;padding:28px 22px 22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 8px 32px rgba(0,0,0,.35);transition:transform .4s var(--ease-spring),border-color .25s,box-shadow .25s}
+.priceBadge{position:absolute;top:-13px;left:20px;background:var(--accent);color:var(--accent-fg);font-size:12px;font-weight:800;letter-spacing:.02em;padding:5px 14px;border-radius:999px;box-shadow:0 6px 16px rgba(255,212,77,.3)}
+.priceName{font-size:16.5px;font-weight:800;line-height:1.3}
+.priceValue{font-size:34px;font-weight:800;color:var(--accent);letter-spacing:-.02em;line-height:1}
+.priceValue span{font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0;display:block;margin-bottom:4px;text-transform:uppercase}
+.priceList{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px;color:#c8d5e2}
+.priceList li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed rgba(255,255,255,.08);padding-bottom:7px}
+.priceList li:last-child{border-bottom:none}
+.priceList .pName{color:var(--muted)}
+.priceList .pPrice{font-weight:700;color:var(--fg);white-space:nowrap}
+.priceCta{margin-top:auto}
+.pricingNote{color:var(--muted);font-size:13.5px;margin-top:22px;max-width:760px}
+@media(max-width:1020px){.pricingGrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.pricingGrid{grid-template-columns:1fr}}
+
+/* Mobile polish */
+@media(max-width:640px){
+  .headerInner{height:58px}
+  .section{padding:60px 0}
+  .heroInner{padding:66px 0 74px}
+  .mobileNav a{padding:14px 4px;font-size:16px}
+  .mobileNav .btn{padding:14px 16px}
+  .estimateCard{padding:22px}
+  .estimateResult{flex-direction:column;align-items:stretch;text-align:center}
+  .estimateResult .btn{width:100%}
+  .ctaCard{padding:30px 22px}
+  .ctaActions{width:100%;flex-direction:column}
+  .ctaActions .btn{width:100%}
+  .heroActions{flex-direction:column}
+  .heroActions .btn{width:100%;min-height:48px}
+  .chip,.band,.day{min-height:44px}
+  .btn{min-height:44px}
+  .serviceCard{padding:20px}
+}
+
+/* Services & FAQ pages keep readable card feel */
+.faqAnswer{transition:opacity .25s var(--ease-out)}
+
+@media(prefers-reduced-motion:reduce){
+  [data-reveal]{opacity:1;transform:none;transition:none}
+  .hero .eyebrow,.hero .heroTitle,.hero .heroText,.hero .heroActions{animation:none}
+  .mobileNav{animation:none}
+  .btn,.serviceCard,.priceCard{transition:none}
+}

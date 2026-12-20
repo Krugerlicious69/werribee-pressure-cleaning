@@ -334,3 +334,33 @@ document.querySelectorAll('a.brand').forEach(function (a) {
     window.location.reload();
   });
 });
+
+
+// Scroll reveal (Apple-style)
+(function () {
+  var els = Array.prototype.slice.call(document.querySelectorAll(
+    ".sectionHead,.serviceCard,.priceCard,.estimateCard,.stepItem,.whyItem,.figure,.ctaCard,.galleryPreviewHead,.pageWrap > *,.bookCard,.factsGrid,.contactCards,.galleryGrid .baCard"
+  ));
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) {
+    els.forEach(function (el) { el.style.opacity = "1"; });
+    return;
+  }
+  els.forEach(function (el) { el.setAttribute("data-reveal", ""); });
+  document.querySelectorAll("section, .galleryHero, .galleryWrap").forEach(function (sec) {
+    var kids = sec.querySelectorAll("[data-reveal]");
+    kids.forEach(function (el, i) {
+      el.style.transitionDelay = Math.min(i * 70, 420) + "ms";
+      el.addEventListener("transitionend", function clear() {
+        el.style.transitionDelay = "";
+        el.removeEventListener("transitionend", clear);
+      });
+    });
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add("revealed"); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+  els.forEach(function (el) { io.observe(el); });
+})();
