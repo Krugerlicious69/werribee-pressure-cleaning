@@ -363,7 +363,7 @@ h1,h2,h3,.brandName,.resultValue{font-family:-apple-system,BlinkMacSystemFont,"S
 @media(max-width:640px){
   .headerInner{height:58px}
   .section{padding:60px 0}
-  .heroInner{padding:66px 0 74px}
+  .heroInner{padding:66px 20px 74px}
   .mobileNav a{padding:14px 4px;font-size:16px}
   .mobileNav .btn{padding:14px 16px}
   .estimateCard{padding:22px}
